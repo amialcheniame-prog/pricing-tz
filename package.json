@@ -1,0 +1,39 @@
+{
+  "name": "pricing-promotions-engine",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "packageManager": "npm@10.9.2",
+  "scripts": {
+    "dev": "concurrently --kill-others-on-fail --names web,api --prefix-colors green,blue \"npm:dev:web\" \"npm:dev:api\"",
+    "dev:web": "vite",
+    "dev:api": "tsx watch server/index.ts",
+    "build": "tsc --noEmit && vite build"
+  },
+  "dependencies": {
+    "@fastify/cors": "^11.3.0",
+    "socket.io": "^4.8.1",
+    "fast-json-stable-stringify": "^2.1.0",
+    "fastify": "^5.10.0",
+    "nanoid": "^5.1.16",
+    "quick-lru": "^7.3.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "socket.io-client": "^4.8.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.2",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^6.0.3",
+    "parallely": "^10.0.3",
+    "tailwindcss": "^4.3.2",
+    "tsx": "^4.23.0",
+    "typescript": "^5.9.3",
+    "vite": "^8.1.4"
+  }
+}

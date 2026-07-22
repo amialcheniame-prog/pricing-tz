@@ -1,0 +1,77 @@
+import { PromoRule, CouponUsage } from './types';
+
+export const SEED_RULES: PromoRule[] = [
+  {
+    code: 'VIP10',
+    type: 'PERCENT_CATEGORY',
+    requiresCode: false,
+    category: 'electronics',
+    percent: 10,
+    excludes: [],
+    expiresAt: null,
+  },
+  {
+    code: 'SUMMER20',
+    type: 'PERCENT_CATEGORY',
+    requiresCode: true,
+    category: 'apparel',
+    percent: 20,
+    excludes: ['BOGO_SHOES'],
+    expiresAt: '2026-12-31T23:59:59.000Z',
+  },
+  {
+    code: 'BOGO_SHOES',
+    type: 'BOGO',
+    requiresCode: true,
+    scope: { category: 'footwear' },
+    buyQty: 2,
+    getQty: 1,
+    discountPercent: 100,
+    excludes: ['SUMMER20'],
+    expiresAt: null,
+  },
+  {
+    code: 'ORDER15',
+    type: 'FIXED_ORDER',
+    requiresCode: true,
+    minSubtotalCents: 10000,
+    amountCents: 1500,
+    excludes: [],
+    expiresAt: null,
+  },
+  {
+    code: 'FREESHIP50',
+    type: 'FREE_SHIPPING',
+    requiresCode: true,
+    minSubtotalCents: 5000,
+    excludes: [],
+    expiresAt: null,
+  },
+  {
+    code: 'EXPIRED5',
+    type: 'PERCENT_CATEGORY',
+    requiresCode: true,
+    category: 'electronics',
+    percent: 5,
+    excludes: [],
+    expiresAt: '2020-01-01T00:00:00.000Z',
+  },
+  {
+    code: 'LOYALTY5',
+    type: 'PERCENT_CATEGORY',
+    requiresCode: true,
+    category: 'home',
+    percent: 5,
+    excludes: [],
+    expiresAt: null,
+  },
+];
+
+export const SEED_COUPON_USAGE: CouponUsage[] = [
+  { code: 'SUMMER20', usageLimit: 100, usageCount: 0 },
+  { code: 'BOGO_SHOES', usageLimit: 100, usageCount: 0 },
+  { code: 'ORDER15', usageLimit: 100, usageCount: 0 },
+  { code: 'FREESHIP50', usageLimit: 100, usageCount: 0 },
+  { code: 'EXPIRED5', usageLimit: 100, usageCount: 0 },
+  { code: 'LOYALTY5', usageLimit: 1, usageCount: 1 },
+];
